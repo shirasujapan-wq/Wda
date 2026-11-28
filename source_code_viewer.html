@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML Source Viewer</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 10px 16px;
+      background: #1e293b;
+      border-radius: 8px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      font-size: 14px;
+    }
+    button {
+      padding: 6px 14px;
+      border: none;
+      border-radius: 6px;
+      background: #2563eb;
+      color: #fff;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+    pre {
+      margin: 0;
+      padding: 20px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>Source Preview (&lt; escaped as &amp;lt;)</span>
+    <button id="copyBtn" type="button">Copy Source</button>
+  </div>
+  <pre id="codeBlock">&lt;html lang="en">
+&lt;head>
+&lt;meta charset="UTF-8">
+&lt;title>English Sample&lt;/title>&lt;/head>
+&lt;script src="/js/system.js?aa12321=435431">&lt;/script>
+&lt;body>
+&lt;script>
+taskID='';
+function executeBat(){
+ taskID=window.execute('/jp/co/bsj/user/user.bat','Hello, thank you very much for your support.');
+}
+function selectUsers(DbName){
+	let result = window.databaseQuery(DbName, 'select * from test');
+	let msgBox='';
+	let index=0;
+	if(result.hasDbErrorOccurred()) return result.getErrorMessage;
+	while(index&lt;result.getColumnCount()){
+		if(index==0)msgBox=result.getColumnName(index);
+		else msgBox=msgBox+','+result.getColumnName(index);
+		index++;
+	}
+	//msgBox=msgBox;
+
+	while(!result.isEof()){
+		index=0;
+		while(index&lt;result.getColumnCount()){
+			if(index==0)msgBox=msgBox+'\n'+result.getResultValue(index);
+			else msgBox=msgBox+','+result.getResultValue(index);
+			index++;
+		}
+		result.moveNext();
+	}
+	alert(msgBox);
+}
+&lt;/script>
+1,&lt;a href="javascript:void(0);" onclick="window.close();">Close current window&lt;/a>&lt;br>
+2,&lt;a href="javascript:void(0);" onclick="window.open('Sample.html','width=300,height=600,left=100,top=100,resizable=true');">Open modeless window (resizable)&lt;/a>&lt;br>
+3,&lt;a href="javascript:void(0);" onclick="window.open('Sample.html','width=300,height=600,left=100,top=100,resizable=false');">Open modeless window (fixed size)&lt;/a>&lt;br>
+4,&lt;a href="javascript:void(0);" onclick="window.showModalDialog('Sample.html?a1=5454',{name:'baizhou.jp',age:100},'resizable=true,width=800,height=400,center=true')">Open modal dialog (resizable)&lt;/a>&lt;br>
+5,&lt;a href="javascript:void(0);" onclick="window.showModalDialog('Sample.html','baizhou.jp','resizable=false,width=800,height=400,left=400,top=400')">Open modal dialog (fixed size)&lt;/a>&lt;br>
+6,&lt;a href="javascript:void(0);" onclick="executeBat();">Run external program and get output (Modules\jp\co\bsj\user\user.bat)&lt;/a>&lt;br>
+7,&lt;a href="javascript:void(0);" onclick="window.setSession('sessionKey1','How are you?');">Save data to Session&lt;/a>&lt;br>
+8,&lt;a href="javascript:void(0);" onclick="alert(window.getSession('sessionKey1'));">Read data from Session&lt;/a>&lt;br>
+9,&lt;a href="javascript:void(0);" onclick="alert(window.databaseAutoCommit('SQLite',true));">SQLite databaseAutoCommit true&lt;/a>&lt;br>
+10,&lt;a href="javascript:void(0);" onclick="alert(window.databaseAutoCommit('postgreSQL',true));">postgreSQL databaseAutoCommit true&lt;/a>&lt;br>
+11,&lt;a href="javascript:void(0);" onclick="alert(window.databaseAutoCommit('SQLite',false));">SQLite databaseAutoCommit false&lt;/a>&lt;br>
+12,&lt;a href="javascript:void(0);" onclick="alert(window.databaseAutoCommit('postgreSQL',false));">postgreSQL databaseAutoCommit false&lt;/a>&lt;br>
+
+13,&lt;a href="javascript:void(0);" onclick="alert(window.databaseCommit('SQLite'));">SQLite databaseCommit&lt;/a>&lt;br>
+14,&lt;a href="javascript:void(0);" onclick="alert(window.databaseCommit('postgreSQL'));">postgreSQL databaseCommit&lt;/a>&lt;br>
+15,&lt;a href="javascript:void(0);" onclick="alert(window.databaseRollback('SQLite'));">SQLite databaseRollback &lt;/a>&lt;br>
+16,&lt;a href="javascript:void(0);" onclick="alert(window.databaseRollback('postgreSQL'));">postgreSQL databaseRollback&lt;/a>&lt;br>
+
+17,&lt;a href="javascript:void(0);" onclick="selectUsers('SQLite');">SQLite:select * from Test&lt;/a>&lt;br>
+18,&lt;a href="javascript:void(0);" onclick="selectUsers('postgreSQL');">postgreSQL:select * from Test&lt;/a>&lt;br>
+19,&lt;a href="javascript:void(0);" onclick="alert(window.databaseExecute('SQLite', 'insert into test values(?,?)','21','31'));">SQLite:insert into test values(?,?)&lt;/a>21&lt;br>
+20,&lt;a href="javascript:void(0);" onclick="alert(window.databaseExecute('postgreSQL', 'insert into test values($1,$2)','21','31'));">postgreSQL:insert into test values($1,$2)21&lt;/a>&lt;br>
+21,&lt;a href="javascript:void(0);" onclick="alert(window.databaseExecute('SQLite', 'insert into test values(?,?)','31','31'));">SQLite:insert into test values(?,?)&lt;/a>31&lt;br>
+22,&lt;a href="javascript:void(0);" onclick="alert(window.databaseExecute('postgreSQL', 'insert into test values($1,$2)','31','31'));">postgreSQL:insert into test values($1,$2)31&lt;/a>&lt;br>
+23,&lt;a href="javascript:void(0);" onclick="alert(window.databaseExecute('SQLite', 'insert into test values(?,?)','41','31'));">SQLite:insert into test values(?,?)41&lt;/a>&lt;br>
+24,&lt;a href="javascript:void(0);" onclick="alert(window.databaseExecute('postgreSQL', 'insert into test values($1,$2)','41','31'));">postgreSQL:insert into test values($1,$2)41&lt;/a>&lt;br>
+25,&lt;a href="javascript:void(0);" onclick="alert(window.databaseExecute('SQLite', 'insert into test values(?,?)','51','31'));">SQLite:insert into test values(?,?)51&lt;/a>&lt;br>
+26,&lt;a href="javascript:void(0);" onclick="alert(window.databaseExecute('postgreSQL', 'insert into test values($1,$2)','51','31'));">postgreSQL:insert into test values($1,$2)51&lt;/a>&lt;br>
+27,&lt;a href="javascript:void(0);" onclick="alert(window.databaseExecute('SQLite', 'insert into test values(?,?)','61','31'));">SQLite:insert into test values(?,?)61&lt;/a>&lt;br>
+28,&lt;a href="javascript:void(0);" onclick="alert(window.databaseExecute('postgreSQL', 'insert into test values($1,$2)','61','31'));">postgreSQL:insert into test values($1,$2)61&lt;/a>&lt;br>
+29,&lt;a href="/index1.html" target="_top1">Opening a new window via target is disallowed; use window.open or window.showModalDialog instead&lt;/a>&lt;br>
+30,&lt;a href="javascript:void(0);" onclick="alert(window.messageBoxInfo('Show Title', 'Show Message'));">window.messageBoxInfo&lt;/a>&lt;br>
+31,&lt;a href="javascript:void(0);" onclick="alert(window.messageBoxWarn('Show Title', 'Show Message'));">window.messageBoxWarn&lt;/a>&lt;br>
+32,&lt;a href="javascript:void(0);" onclick="alert(window.messageBoxError('Show Title', 'Show Message'));">window.messageBoxError&lt;/a>&lt;br>
+33,&lt;a href="javascript:void(0);" onclick="alert(window.messageBoxYesNo('Show Title', 'Show Message'));">window.messageBoxYesNo&lt;/a>&lt;br>
+34,&lt;a href="javascript:void(0);" onclick="alert(window.messageBoxYesNoCancel('Show Title', 'Show Message'));">window.messageBoxYesNoCancel&lt;/a>&lt;br>
+35,&lt;a href="javascript:void(0);" onclick="alert(window.messageBoxOkCancel('Show Title', 'Show Message'));">window.messageBoxOkCancel&lt;/a>&lt;br>
+36,&lt;a href="javascript:void(0);" onclick="alert(window.messageBoxRetry('Show Title', 'Show Message'));">window.messageBoxRetry&lt;/a>&lt;br>
+37,&lt;a href="javascript:void(0);" onclick="alert(window.messageBoxInput('Show Title', '\n\nEnter text','Default value'));">window.messageBoxInput&lt;/a>&lt;br>
+
+38,&lt;a href="javascript:void(0);" onclick="alert(window.getSelectFileName('Please select a file'));">window.getSelectFileName&lt;/a>&lt;br>
+39,&lt;a href="javascript:void(0);" onclick="alert(window.getSaveFileName('Save file as...'));">window.getSaveFileName&lt;/a>&lt;br>
+40,&lt;a href="javascript:void(0);" onclick="alert(window.fileReadAll('F:\\workspace\\Wda\\Wda.exe.ini'));">window.fileReadAll&lt;/a>&lt;br>
+41,&lt;a href="javascript:void(0);" onclick="alert(window.fileWrite('F:\\workspace\\Wda\\WdaSample.exe.ini','Hello',true));">window.fileWrite append&lt;/a>&lt;br>
+42,&lt;a href="javascript:void(0);" onclick="alert(window.fileWrite('F:\\workspace\\Wda\\WdaSample.exe.ini','Hello',false));">window.fileWrite overwrite&lt;/a>&lt;br>
+43,&lt;a href="javascript:void(0);" onclick="alert(window.fileWrite('g:\\workspace\\Wda\\WdaSample.exe.ini','Hello',false));">window.fileWrite fail&lt;/a>&lt;br>
+44,&lt;a href="javascript:void(0);" onclick="alert(window.fileCopy('F:\\workspace\\Wda\\WdaSample.exe.ini', 'F:\\workspace\\Wda\\WdaSample1.exe.ini'));">window.fileCopy&lt;/a>&lt;br>
+45,&lt;a href="javascript:void(0);" onclick="alert(window.fileMove('F:\\workspace\\Wda\\WdaSample.exe.ini','F:\\workspace\\Wda\\WdaSample.exe.ini2'));">window.fileMove&lt;/a>&lt;br>
+46,&lt;a href="javascript:void(0);" onclick="alert(window.fileDelete('F:\\workspace\\Wda\\WdaSample.exe.ini2'));">window.fileDelete&lt;/a>&lt;br>
+47,&lt;a href="javascript:void(0);" onclick="alert(window.getSelectDirectoryName('Select Directory'));">window.getSelectDirectoryName&lt;/a>&lt;br>
+48,&lt;a href="javascript:void(0);" onclick="alert(window.directoryCreate('F:\\workspace\\Wda\\66Test'));">window.directoryCreate&lt;/a>&lt;br>
+49,&lt;a href="javascript:void(0);" onclick="alert(window.directoryCopy('F:\\workspace\\Wda\\66Test','F:\\workspace\\Wda\\77Test'));">window.directoryCopy&lt;/a>&lt;br>
+50,&lt;a href="javascript:void(0);" onclick="alert(window.directoryMove('F:\\workspace\\Wda\\77Test','F:\\workspace\\Wda\\88Test'));">window.directoryMove&lt;/a>&lt;br>
+51,&lt;a href="javascript:void(0);" onclick="alert(window.directoryDelete('F:\\workspace\\Wda\\88Test'));">window.directoryDelete&lt;/a>&lt;br>
+
+52,&lt;a href="javascript:void(0);" onclick="alert(window.fileExists('F:\\workspace\\Wda\\66Test'));">window.fileExists&lt;/a>&lt;br>
+53,&lt;a href="javascript:void(0);" onclick="alert(window.isDirectory('F:\\workspace\\Wda\\66Test'));">window.isDirectory&lt;/a>&lt;br>
+54,&lt;a href="javascript:void(0);" onclick="alert(window.isFile('F:\\workspace\\Wda\\Wda.exe.ini'));">window.isFile&lt;/a>&lt;br>
+&lt;/body></pre>
+  <script>
+    document.getElementById('copyBtn').addEventListener('click', function () {
+      const text = document.getElementById('codeBlock').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        this.textContent = 'Copied';
+        setTimeout(() => { this.textContent = 'Copy Source'; }, 1500);
+      });
+    });
+  </script>
+</body>
+</html>

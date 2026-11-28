@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WDA JavaScript API Reference</title>
+  <style>
+    :root {
+      --bg-body: #f5f7fa;
+      --bg-surface: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-light: #eff6ff;
+      --border: #e2e8f0;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Hiragino Kaku Gothic ProN", Meiryo, Roboto, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 28px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--text-main);
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .header-meta {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .pill {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: 12px;
+    }
+
+    .layout {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 28px;
+      padding: 28px;
+    }
+
+    aside {
+      position: sticky;
+      top: 84px;
+      align-self: start;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      padding-left: 10px;
+    }
+
+    .nav-list {
+      list-style: none;
+    }
+
+    .nav-list li {
+      margin-bottom: 4px;
+    }
+
+    .nav-list a {
+      display: block;
+      padding: 7px 10px;
+      border-radius: 7px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 14px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-list a:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .nav-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 12px 10px;
+    }
+
+    .nav-ext {
+      font-size: 13px !important;
+      color: var(--primary) !important;
+      font-weight: 500;
+    }
+
+    main {
+      min-width: 0;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e40af 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 28px 36px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero h1 {
+      font-size: 24px;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 14.5px;
+    }
+
+    .search-bar {
+      margin-top: 16px;
+      max-width: 440px;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-bar input::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .search-bar input:focus {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: #fff;
+    }
+
+    section.card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    section.card h2 {
+      font-size: 18px;
+      color: var(--text-main);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    section.card h2 .sec-num {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12.5px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    thead {
+      background: #f8fafc;
+    }
+
+    th {
+      padding: 11px 14px;
+      font-weight: 600;
+      color: #334155;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .fn-name {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 600;
+      color: var(--primary);
+      white-space: nowrap;
+      width: 220px;
+    }
+
+    .fn-params {
+      font-size: 13px;
+      color: #334155;
+      min-width: 320px;
+    }
+
+    .param-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .param-list li {
+      line-height: 1.55;
+    }
+
+    .param-key {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 600;
+      color: #0f172a;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 12.5px;
+    }
+
+    .sub-options {
+      list-style: none;
+      margin: 6px 0 4px 12px;
+      padding-left: 10px;
+      border-left: 2px solid #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 12.5px;
+      color: #475569;
+    }
+
+    .sub-options code {
+      font-size: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+
+    .example-box {
+      margin-top: 6px;
+      padding: 6px 10px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 6px;
+      font-size: 12px;
+      color: #475569;
+    }
+
+    .example-box code {
+      background: transparent;
+      padding: 0;
+      color: #1e40af;
+      font-size: 12px;
+      word-break: break-all;
+    }
+
+    .fn-ret-col {
+      white-space: nowrap;
+      width: 170px;
+    }
+
+    .fn-ret {
+      font-size: 12.5px;
+      color: #047857;
+      background: #ecfdf5;
+      padding: 2px 8px;
+      border-radius: 4px;
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .fn-ret.muted {
+      color: #64748b;
+      background: #f1f5f9;
+    }
+
+    .fn-ret.custom {
+      color: #7c3aed;
+      background: #f5f3ff;
+    }
+
+    .fn-desc {
+      color: #334155;
+      min-width: 220px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+        padding: 16px;
+      }
+      aside {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-badge">WDA API</span>
+    <span>JavaScript API Reference</span>
+  </div>
+  <div class="header-meta">
+    <span class="pill">Global window Bridge</span>
+  </div>
+</header>
+
+<div class="layout">
+  <aside>
+    <div class="nav-title">API Categories</div>
+    <ul class="nav-list">
+      <li><a href="#api-window">1. Window & Session</a></li>
+      <li><a href="#api-exec">2. Process Execution</a></li>
+      <li><a href="#api-db">3. Database Operations</a></li>
+      <li><a href="#api-msg">4. Message Boxes & Dialogs</a></li>
+      <li><a href="#api-fs">5. File & Directory I/O</a></li>
+	        <li><a href="DataBaseResult.html" target="DataBaseResult">6.DataBaseResult</a></li>
+      <div class="nav-divider"></div>
+      <li><a class="nav-ext" href="source_code_viewer.html" target="_blank">Sample Source</a></li>
+      <div class="nav-divider"></div>
+      <li><a class="nav-ext" href="WDA_Overview.html">← Back to Overview & Config</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <h1>WDA JavaScript API Reference Manual</h1>
+      <p>WDA automatically injects the following native bridge functions and event hooks onto the global <code>window</code> object when a page loads.</p>
+      <div class="search-bar">
+        <input type="text" id="apiFilter" placeholder="Filter by function name or keyword (e.g. file, database, Session)..." />
+      </div>
+    </div>
+
+    <section id="api-window" class="card">
+      <h2><span class="sec-num">01</span>Window & Session</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Function / Property</th>
+              <th>Parameters & Notes</th>
+              <th>Return Value</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="fn-name">window.close</td>
+              <td class="fn-params"><span style="color: var(--text-muted);">None</span></td>
+              <td class="fn-ret-col"><span class="fn-ret muted">None</span></td>
+              <td class="fn-desc">Close the current window.</td>
+            </tr>
+            <tr>
+              <td class="fn-name">window.open</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">url</span>：Target HTML file path</li>
+                  <li>
+                    <span class="param-key">windowFeatures</span>：New window options
+                    <ul class="sub-options">
+                      <li><code>width=300</code> / <code>innerWidth=300</code>：Window width of 300px</li>
+                      <li><code>height=600</code> / <code>innerHeight=600</code>：Window height of 600px</li>
+                      <li><code>left=100</code> / <code>screenX=100</code>：100px from the left edge of the screen</li>
+                      <li><code>top=100</code> / <code>screenY=100</code>：100px from the top edge of the screen</li>
+                      <li><code>resizable=true/false</code>：Allow or disallow resizing by dragging window borders</li>
+                      <li><code>center=true</code>：Center the new window on screen</li>
+                    </ul>
+                    <div class="example-box">Example：<code>'width=300,height=600,left=100,top=100,resizable=false'</code></div>
+                  </li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">New Window ID</span></td>
+              <td class="fn-desc">Open a new window in <strong>modeless</strong> mode and return its window ID.</td>
+            </tr>
+            <tr>
+              <td class="fn-name">window.showModalDialog</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">url</span>：Target HTML file path</li>
+                  <li><span class="param-key">data</span>：Data passed to the new window, accessible via <code>window.dialogArguments</code></li>
+                  <li>
+                    <span class="param-key">windowFeatures</span>：Modal dialog options
+                    <ul class="sub-options">
+                      <li><code>dialogWidth=300</code> / <code>width=300</code> / <code>innerWidth=300</code>：Window width of 300px</li>
+                      <li><code>dialogHeight=300</code> / <code>height=300</code> / <code>innerHeight=300</code>：Window height of 600px</li>
+                      <li><code>dialogLeft=100</code> / <code>left=100</code> / <code>screenX=100</code>：100px from the left edge of the screen</li>
+                      <li><code>dialogTop=100</code> / <code>top=100</code> / <code>screenY=100</code>：100px from the top edge of the screen</li>
+                      <li><code>resizable=true/false</code>：Allow or disallow resizing by dragging window borders</li>
+                      <li><code>center=true</code>：Center the new window on screen</li>
+                    </ul>
+                    <div class="example-box">Example：<code>'dialogWidth=300,dialogHeight=600,dialogLeft=100,dialogTop=100,resizable=true'</code></div>
+                  </li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">New Window ID</span></td>
+              <td class="fn-desc">Open a new window in <strong>modal</strong> mode and return its window ID.</td>
+            </tr>
+            <tr>
+              <td class="fn-name">window.returnValue</td>
+              <td class="fn-params"><span style="color: var(--text-muted);">Property (not a function)</span></td>
+              <td class="fn-ret-col"><span class="fn-ret muted">-</span></td>
+              <td class="fn-desc">Set the return value of the current window.<br>Example: <code>window.returnValue = 'abc'</code></td>
+            </tr>
+            <tr>
+              <td class="fn-name">getReturnValue</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">WindowID</span>：Target window ID</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">Specified window's returnValue</span></td>
+              <td class="fn-desc">Retrieve the <code>returnValue</code> set by the specified window ID.</td>
+            </tr>
+            <tr>
+              <td class="fn-name">onChildWindowClosed</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">WindowID</span>：Closed child window ID</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret custom">User Callback</span></td>
+              <td class="fn-desc">Callback hook: automatically invoked when a child window of the current window closes if defined in page JavaScript.</td>
+            </tr>
+            <tr>
+              <td class="fn-name">window.setSession</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">key</span>：Session key</li>
+                  <li><span class="param-key">data</span>：Session value to store</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret muted">None</span></td>
+              <td class="fn-desc">Save <code>data</code> under <code>key</code> in the global session (shared across windows).</td>
+            </tr>
+            <tr>
+              <td class="fn-name">window.getSession</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">key</span>：Session key</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">Session value</span></td>
+              <td class="fn-desc">Read and return the session value associated with <code>key</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="api-exec" class="card">
+      <h2><span class="sec-num">02</span>Process Execution</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Function / Property</th>
+              <th>Parameters & Notes</th>
+              <th>Return Value</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="fn-name">window.execute</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">path</span>：External program path (place executables under <code>Modules</code> or its subdirectories)</li>
+                  <li><span class="param-key">parameter</span>：Arguments passed to the external program</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">Execution ID</span></td>
+              <td class="fn-desc">Invoke an external program asynchronously; retrieve results via <code>onExecuted</code> and <code>window.getExecutionOutput</code>.</td>
+            </tr>
+            <tr>
+              <td class="fn-name">onExecuted</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">executeID</span>：External execution ID</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret custom">User Callback</span></td>
+              <td class="fn-desc">Callback hook: automatically invoked when external program execution finishes if defined in page JavaScript.</td>
+            </tr>
+            <tr>
+              <td class="fn-name">window.getExecutionOutput</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">executeID</span>：External execution ID</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">Execution output</span></td>
+              <td class="fn-desc">Get the output produced by the external process matching <code>executeID</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="api-db" class="card">
+      <h2><span class="sec-num">03</span>Database Operations</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Function / Property</th>
+              <th>Parameters & Notes</th>
+              <th>Return Value</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="fn-name">window.databaseQuery</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">connectionName</span>：Database connection name (matches <code>dbName</code> in <code>Wda.exe.ini</code>)</li>
+                  <li><span class="param-key">sqlString</span>：SQL query statement</li>
+                  <li><span class="param-key">...parameters</span>：Bound SQL parameters (variadic)</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">DataBaseResult instance</span></td>
+              <td class="fn-desc">Execute a query SQL statement (such as <code>SELECT</code>) with parameterized placeholders (<code>?</code> for SQLite, <code>$1, $2</code> for PostgreSQL).</td>
+            </tr>
+            <tr>
+              <td class="fn-name">window.databaseExecute</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">connectionName</span>：Database connection name (matches <code>dbName</code> in <code>Wda.exe.ini</code>)</li>
+                  <li><span class="param-key">sqlString</span>：SQL statement to execute</li>
+                  <li><span class="param-key">...parameters</span>：Bound SQL parameters (variadic)</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">true/false</span></td>
+              <td class="fn-desc">Execute a non-query SQL statement (such as <code>INSERT</code> / <code>UPDATE</code> / <code>DELETE</code> / DDL).</td>
+            </tr>
+            <tr>
+              <td class="fn-name">window.databaseCommit</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">connectionName</span>：Database connection name (matches <code>dbName</code> in <code>Wda.exe.ini</code>)</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">true/false</span></td>
+              <td class="fn-desc">Commit the transaction on the current database connection.</td>
+            </tr>
+            <tr>
+              <td class="fn-name">window.databaseRollback</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">connectionName</span>：Database connection name (matches <code>dbName</code> in <code>Wda.exe.ini</code>)</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">true/false</span></td>
+              <td class="fn-desc">Roll back the transaction on the current database connection.</td>
+            </tr>
+            <tr>
+              <td class="fn-name">window.databaseAutoCommit</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">connectionName</span>：Database connection name (matches <code>dbName</code> in <code>Wda.exe.ini</code>)</li>
+                  <li><span class="param-key">autocommit</span>：<code>true</code> / <code>false</code></li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">true/false</span></td>
+              <td class="fn-desc">Configure auto-commit mode for database transactions.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="api-msg" class="card">
+      <h2><span class="sec-num">04</span>Message Boxes & Dialogs</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Function / Property</th>
+              <th>Parameters & Notes</th>
+              <th>Return Value</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="fn-name">window.messageBoxInfo</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">title</span>：Dialog title</li>
+                  <li><span class="param-key">text</span>：Message text</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">Always 1</span></td>
+              <td class="fn-desc">Show an informational message box.</td>
+            </tr>
+            <tr>
+              <td class="fn-name">window.messageBoxWarn</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">title</span>：Dialog title</li>
+                  <li><span class="param-key">text</span>：Message text</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">Always 1</span></td>
+              <td class="fn-desc">Show a warning message box.</td>
+            </tr>
+            <tr>
+              <td class="fn-name">window.messageBoxError</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">title</span>：Dialog title</li>
+                  <li><span class="param-key">text</span>：Message text</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">Always 1</span></td>
+              <td class="fn-desc">Show an error message box.</td>
+            </tr>
+            <tr>
+              <td class="fn-name">window.messageBoxYesNo</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">title</span>：Dialog title</li>
+                  <li><span class="param-key">text</span>：Message text</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">Yes: 1, No: 2</span></td>
+              <td class="fn-desc">Show a Yes / No confirmation dialog.</td>
+            </tr>
+            <tr>
+              <td class="fn-name">window.messageBoxYesNoCancel</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">title</span>：Dialog title</li>
+                  <li><span class="param-key">text</span>：Message text</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">Yes: 1, No: 2, Cancel: 3</span></td>
+              <td class="fn-desc">Show a Yes / No / Cancel confirmation dialog.</td>
+            </tr>
+            <tr>
+              <td class="fn-name">window.messageBoxOkCancel</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">title</span>：Dialog title</li>
+                  <li><span class="param-key">text</span>：Message text</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">OK: 1, Cancel: 2</span></td>
+              <td class="fn-desc">Show an OK / Cancel confirmation dialog.</td>
+            </tr>
+            <tr>
+              <td class="fn-name">window.messageBoxRetry</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">title</span>：Dialog title</li>
+                  <li><span class="param-key">text</span>：Message text</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">Retry: 1, Cancel: 2</span></td>
+              <td class="fn-desc">Show a Retry / Cancel dialog.</td>
+            </tr>
+            <tr>
+              <td class="fn-name">window.messageBoxInput</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">title</span>：Dialog title</li>
+                  <li><span class="param-key">text</span>：Prompt text</li>
+                  <li><span class="param-key">defaultValue</span>：Default initial input value</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">User input (string)</span></td>
+              <td class="fn-desc">Show a single-line text input dialog (returns the raw string entered by the user).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="api-fs" class="card">
+      <h2><span class="sec-num">05</span>File & Directory I/O</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Function / Property</th>
+              <th>Parameters & Notes</th>
+              <th>Return Value</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="fn-name">window.getSelectFileName</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">title</span>：File picker dialog title</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">Selected file path</span></td>
+              <td class="fn-desc">Open a system file open dialog and return the chosen file path.</td>
+            </tr>
+            <tr>
+              <td class="fn-name">window.getSaveFileName</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">title</span>：Save As dialog title</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">Target save path</span></td>
+              <td class="fn-desc">Open a system file save dialog and return the chosen destination path.</td>
+            </tr>
+            <tr>
+              <td class="fn-name">window.fileReadAll</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">filePath</span>：File path</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">Text content</span></td>
+              <td class="fn-desc">Read and return the entire text content of the specified file.</td>
+            </tr>
+            <tr>
+              <td class="fn-name">window.fileWrite</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">filePath</span>：File path</li>
+                  <li><span class="param-key">utf8Data</span>：Text content to write</li>
+                  <li><span class="param-key">append</span>：<code>true</code> / <code>false</code> (append vs. overwrite)</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">boolean</span></td>
+              <td class="fn-desc">Write UTF-8 text content to the specified file.</td>
+            </tr>
+            <tr>
+              <td class="fn-name">window.fileCopy</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">sourcefilePath</span>：Source file path</li>
+                  <li><span class="param-key">targetfilePath</span>：Destination file path</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">boolean</span></td>
+              <td class="fn-desc">Copy a file to the destination path.</td>
+            </tr>
+            <tr>
+              <td class="fn-name">window.fileMove</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">sourcefilePath</span>：Source file path</li>
+                  <li><span class="param-key">targetfilePath</span>：Destination file path</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">boolean</span></td>
+              <td class="fn-desc">Move or rename a file.</td>
+            </tr>
+            <tr>
+              <td class="fn-name">window.fileDelete</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">sourcefilePath</span>：File path to delete</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">boolean</span></td>
+              <td class="fn-desc">Delete the specified file.</td>
+            </tr>
+            <tr>
+              <td class="fn-name">window.getSelectDirectoryName</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">title</span>：Folder picker dialog title</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">Selected folder path</span></td>
+              <td class="fn-desc">Open a system folder selection dialog and return the chosen directory path.</td>
+            </tr>
+            <tr>
+              <td class="fn-name">window.directoryCreate</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">folderName</span>：Directory path to create</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">boolean</span></td>
+              <td class="fn-desc">Create a new directory.</td>
+            </tr>
+            <tr>
+              <td class="fn-name">window.directoryCopy</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">sourcefolderName</span>：Source directory path</li>
+                  <li><span class="param-key">targetfolderName</span>：Destination directory path</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">boolean</span></td>
+              <td class="fn-desc">Copy an entire directory and all of its contents.</td>
+            </tr>
+            <tr>
+              <td class="fn-name">window.directoryMove</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">sourcefolderName</span>：Source directory path</li>
+                  <li><span class="param-key">targetfolderName</span>：Destination directory path</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">boolean</span></td>
+              <td class="fn-desc">Move or rename a directory.</td>
+            </tr>
+            <tr>
+              <td class="fn-name">window.directoryDelete</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">sourcefolderName</span>：Directory path to delete</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">boolean</span></td>
+              <td class="fn-desc">Delete the specified directory.</td>
+            </tr>
+            <tr>
+              <td class="fn-name">window.fileExists</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">sourceName</span>：Target file or directory path</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">boolean</span></td>
+              <td class="fn-desc">Check whether the specified file or directory path exists.</td>
+            </tr>
+            <tr>
+              <td class="fn-name">window.isDirectory</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">sourceName</span>：Target directory path</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">boolean</span></td>
+              <td class="fn-desc">Check whether the specified path is a directory.</td>
+            </tr>
+            <tr>
+              <td class="fn-name">window.isFile</td>
+              <td class="fn-params">
+                <ul class="param-list">
+                  <li><span class="param-key">sourceName</span>：Target file path</li>
+                </ul>
+              </td>
+              <td class="fn-ret-col"><span class="fn-ret">boolean</span></td>
+              <td class="fn-desc">Check whether the specified path is a regular file.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  WDA (Web Desktop Application) JavaScript API Reference
+</footer>
+
+<script>
+  const filterInput = document.getElementById('apiFilter');
+  filterInput.addEventListener('input', function () {
+    const keyword = this.value.trim().toLowerCase();
+    document.querySelectorAll('section.card').forEach(section => {
+      let visibleRows = 0;
+      section.querySelectorAll('tbody tr').forEach(row => {
+        const match = row.textContent.toLowerCase().includes(keyword);
+        row.style.display = match ? '' : 'none';
+        if (match) visibleRows++;
+      });
+      section.style.display = visibleRows > 0 ? '' : 'none';
+    });
+  });
+</script>
+
+</body>
+</html>

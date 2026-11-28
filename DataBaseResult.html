@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DataBaseResult Class Reference</title>
+  <style>
+    :root {
+      --bg-body: #f5f7fa;
+      --bg-surface: #ffffff;
+      --bg-code: #1e293b;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --text-code: #e2e8f0;
+      --primary: #2563eb;
+      --primary-light: #eff6ff;
+      --border: #e2e8f0;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Hiragino Kaku Gothic ProN", Meiryo, Roboto, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 28px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--text-main);
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .header-meta {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .pill {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: 12px;
+    }
+
+    .layout {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 28px;
+      padding: 28px;
+    }
+
+    aside {
+      position: sticky;
+      top: 84px;
+      align-self: start;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      padding-left: 10px;
+    }
+
+    .nav-list {
+      list-style: none;
+    }
+
+    .nav-list li {
+      margin-bottom: 4px;
+    }
+
+    .nav-list a {
+      display: block;
+      padding: 7px 10px;
+      border-radius: 7px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 14px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-list a:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    main {
+      min-width: 0;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e40af 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 28px 36px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero h1 {
+      font-size: 24px;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 14.5px;
+    }
+
+    .search-bar {
+      margin-top: 16px;
+      max-width: 440px;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-bar input::placeholder {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .search-bar input:focus {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: #fff;
+    }
+
+    section.card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    section.card h2 {
+      font-size: 18px;
+      color: var(--text-main);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    section.card h2 .sec-num {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12.5px;
+    }
+
+    pre {
+      background: var(--bg-code);
+      color: var(--text-code);
+      padding: 16px 20px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-top: 8px;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    thead {
+      background: #f8fafc;
+    }
+
+    th {
+      padding: 11px 14px;
+      font-weight: 600;
+      color: #334155;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .fn-name {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 600;
+      color: var(--primary);
+      white-space: nowrap;
+      width: 220px;
+    }
+
+    .fn-params {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      color: #0f172a;
+      white-space: nowrap;
+      width: 210px;
+    }
+
+    .fn-ret-col {
+      white-space: nowrap;
+      width: 165px;
+    }
+
+    .fn-ret {
+      font-size: 12.5px;
+      color: #047857;
+      background: #ecfdf5;
+      padding: 2px 8px;
+      border-radius: 4px;
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .fn-desc {
+      color: #334155;
+      min-width: 260px;
+    }
+
+    .tips-list {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: #334155;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+        padding: 16px;
+      }
+      aside {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-badge">DataBaseResult</span>
+    <span>Class Method Reference</span>
+  </div>
+  <div class="header-meta">
+    <span class="pill">WDA Query Result</span>
+  </div>
+</header>
+
+<div class="layout">
+  <aside>
+    <div class="nav-title">Contents</div>
+    <ul class="nav-list">
+      <li><a href="#sec-ctor">1. Constructor & Fields</a></li>
+      <li><a href="#sec-status">2. Status & Errors</a></li>
+      <li><a href="#sec-cols">3. Columns & Row Count</a></li>
+      <li><a href="#sec-cursor">4. Cursor & Bounds</a></li>
+      <li><a href="#sec-value">5. Field Values</a></li>
+      <li><a href="#sec-tips">6. Usage Notes</a></li>
+      <li><a href="#sec-code">7. Source Code</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <h1>DataBaseResult Class Properties & Methods</h1>
+      <p>Wraps WDA database query or execution results (JSON string or object), providing error checks, column metadata inspection, row cursor navigation, and current-row value access.</p>
+      <div class="search-bar">
+        <input type="text" id="apiFilter" placeholder="Filter by method name or keyword (e.g. getColumn, move, Error)..." />
+      </div>
+    </div>
+
+
+
+    <section id="sec-status" class="card">
+      <h2><span class="sec-num">02</span>Status & Error Methods</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Parameters</th>
+              <th>Return Type</th>
+              <th>Description & Exceptions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="fn-name">hasDbErrorOccurred</td>
+              <td class="fn-params">()</td>
+              <td class="fn-ret-col"><span class="fn-ret">boolean</span></td>
+              <td class="fn-desc">Checks whether a database error occurred: returns <code>true</code> when <code>queryResult?.resultCode !== 0</code>.</td>
+            </tr>
+            <tr>
+              <td class="fn-name">getResultCode</td>
+              <td class="fn-params">()</td>
+              <td class="fn-ret-col"><span class="fn-ret">any</span></td>
+              <td class="fn-desc">Returns the result status code (<code>queryResult?.resultCode</code>; <code>0</code> typically indicates success).</td>
+            </tr>
+            <tr>
+              <td class="fn-name">getErrorMessage</td>
+              <td class="fn-params">()</td>
+              <td class="fn-ret-col"><span class="fn-ret">string</span></td>
+              <td class="fn-desc">Returns the error message (<code>queryResult?.errMessage</code>), or <code>""</code> when empty or undefined.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="sec-cols" class="card">
+      <h2><span class="sec-num">03</span>Column & Row Count Methods</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Parameters</th>
+              <th>Return Type</th>
+              <th>Description & Exceptions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="fn-name">getColumnCount</td>
+              <td class="fn-params">()</td>
+              <td class="fn-ret-col"><span class="fn-ret">number</span></td>
+              <td class="fn-desc">Returns the total number of columns (<code>queryResult?.columnSize ?? 0</code>).</td>
+            </tr>
+            <tr>
+              <td class="fn-name">getColumnName</td>
+              <td class="fn-params">(index)</td>
+              <td class="fn-ret-col"><span class="fn-ret">string | null</span></td>
+              <td class="fn-desc">Returns the column name at <code>index</code>; throws <code>TypeError</code> if <code>index</code> is not an integer or is out of range (<code>&lt; 0</code> or <code>&gt;= column count</code>).</td>
+            </tr>
+            <tr>
+              <td class="fn-name">getColumnNames</td>
+              <td class="fn-params">()</td>
+              <td class="fn-ret-col"><span class="fn-ret">Array&lt;string&gt;</span></td>
+              <td class="fn-desc">Returns an array of all column names (<code>queryResult?.columnNames ?? []</code>).</td>
+            </tr>
+            <tr>
+              <td class="fn-name">getResultRowCount</td>
+              <td class="fn-params">()</td>
+              <td class="fn-ret-col"><span class="fn-ret">number</span></td>
+              <td class="fn-desc">Returns the total number of rows in the result set (<code>queryResult?.resultSize ?? 0</code>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="sec-cursor" class="card">
+      <h2><span class="sec-num">04</span>Cursor Navigation & Bounds</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Parameters</th>
+              <th>Return Type</th>
+              <th>Description & Exceptions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="fn-name">isEof</td>
+              <td class="fn-params">()</td>
+              <td class="fn-ret-col"><span class="fn-ret">boolean</span></td>
+              <td class="fn-desc">Checks whether the cursor is at or past the end (<code>rowIndex &gt;= getResultRowCount()</code>).</td>
+            </tr>
+            <tr>
+              <td class="fn-name">isBof</td>
+              <td class="fn-params">()</td>
+              <td class="fn-ret-col"><span class="fn-ret">boolean</span></td>
+              <td class="fn-desc">Checks whether the cursor is before the start (<code>rowIndex &lt; 0</code>).</td>
+            </tr>
+            <tr>
+              <td class="fn-name">moveNext</td>
+              <td class="fn-params">()</td>
+              <td class="fn-ret-col"><span class="fn-ret">boolean</span></td>
+              <td class="fn-desc">Increments <code>rowIndex</code> by <code>1</code> and returns <code>true</code> if not at EOF (<code>!isEof()</code>); otherwise returns <code>false</code>.</td>
+            </tr>
+            <tr>
+              <td class="fn-name">movePrevious</td>
+              <td class="fn-params">()</td>
+              <td class="fn-ret-col"><span class="fn-ret">boolean</span></td>
+              <td class="fn-desc">Decrements <code>rowIndex</code> by <code>1</code> and returns <code>true</code> if not before BOF (<code>!isBof()</code>); otherwise returns <code>false</code>.</td>
+            </tr>
+            <tr>
+              <td class="fn-name">moveTo</td>
+              <td class="fn-params">(row)</td>
+              <td class="fn-ret-col"><span class="fn-ret">boolean</span></td>
+              <td class="fn-desc">Sets <code>rowIndex</code> to <code>row</code> and returns <code>true</code> if <code>row</code> is a valid integer index (<code>0 &lt;= row &lt; getResultRowCount()</code>); otherwise returns <code>false</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="sec-value" class="card">
+      <h2><span class="sec-num">05</span>Field Value Access</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Parameters</th>
+              <th>Return Type</th>
+              <th>Description & Exceptions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="fn-name">getResultValue</td>
+              <td class="fn-params">(field)</td>
+              <td class="fn-ret-col"><span class="fn-ret">any</span></td>
+              <td class="fn-desc">Returns the value at the current row (<code>rowIndex</code>) for column <code>field</code> (integer column index or column name string). Throws <code>TypeError</code> on EOF/BOF, out-of-range column index, or unknown column name.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="sec-tips" class="card">
+      <h2><span class="sec-num">06</span>Usage Notes</h2>
+      <ul class="tips-list">
+        <li><strong><code>moveNext()</code> during iteration:</strong> Starting at <code>rowIndex = 0</code> in a <code>while (!result.isEof())</code> loop, calling <code>moveNext()</code> after the last row sets <code>rowIndex</code> to <code>resultSize</code>, making <code>isEof()</code> return <code>true</code> and ending the loop.</li>
+        <li><strong><code>movePrevious()</code> boundary behavior:</strong> Because it checks <code>!this.isBof()</code> before decrementing, calling it once at <code>rowIndex === 0</code> moves to <code>-1</code> (<code>isBof()</code> becomes <code>true</code>), and a subsequent call returns <code>false</code>.</li>
+      </ul>
+
+  </main>
+</div>
+
+<footer>
+  DataBaseResult Class Reference (English)
+</footer>
+
+<script>
+  const filterInput = document.getElementById('apiFilter');
+  filterInput.addEventListener('input', function () {
+    const keyword = this.value.trim().toLowerCase();
+    document.querySelectorAll('section.card').forEach(section => {
+      let visibleRows = 0;
+      section.querySelectorAll('tbody tr').forEach(row => {
+        const match = row.textContent.toLowerCase().includes(keyword);
+        row.style.display = match ? '' : 'none';
+        if (match) visibleRows++;
+      });
+      section.style.display = visibleRows > 0 ? '' : 'none';
+    });
+  });
+</script>
+
+</body>
+</html>
